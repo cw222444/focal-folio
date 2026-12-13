@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://focal-folio.pages.dev">Product website</a>
+  <a href="https://github.com/cw222444/focal-folio/tree/main/website">Website source</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cw222444/focal-folio/releases/latest">Download for Windows, macOS, and Linux</a>
   &nbsp;·&nbsp;
@@ -79,7 +79,7 @@ The website is only a product showcase. It does not host the dashboard. The inst
 
 ## Website and source
 
-- **Website:** [focal-folio.pages.dev](https://focal-folio.pages.dev)
+- **Website source for Cloudflare Pages:** [website/](./website/)
 - **Source code:** [github.com/cw222444/focal-folio](https://github.com/cw222444/focal-folio)
 - **GIMP download:** [focal-folio-gimp-plugin.zip](https://github.com/cw222444/focal-folio/releases/latest/download/focal-folio-gimp-plugin.zip)
 - **License:** [MIT](./LICENSE)
