@@ -25,6 +25,12 @@ func main() {
 	showVersion := flag.Bool("version", false, "print the installed version")
 	port := flag.Int("port", 4173, "local dashboard port")
 	flag.Parse()
+	portWasExplicit := false
+	flag.Visit(func(f *flag.Flag) {
+		if f.Name == "port" {
+			portWasExplicit = true
+		}
+	})
 
 	if *showVersion {
 		fmt.Printf("Focal Folio %s\n", version)
@@ -41,8 +47,9 @@ func main() {
 	mime.AddExtensionType(".webmanifest", "application/manifest+json")
 
 	address := net.JoinHostPort("127.0.0.1", strconv.Itoa(*port))
-	url := "http://" + address + "/app/"
-	if existingFocalFolio(url) {
+	rootURL := "http://" + address + "/"
+	url := rootURL + "app/"
+	if existingFocalFolio(rootURL) {
 		fmt.Printf("Focal Folio is already running at %s\n", url)
 		if err := openBrowser(url); err != nil {
 			fmt.Printf("Open this address in your browser: %s\n", url)
@@ -51,13 +58,35 @@ func main() {
 	}
 
 	listener, err := net.Listen("tcp", address)
+	if err != nil && !portWasExplicit {
+		requestedPort := *port
+		lastPort := min(requestedPort+20, 65535)
+		for candidate := requestedPort + 1; candidate <= lastPort; candidate++ {
+			candidateAddress := net.JoinHostPort("127.0.0.1", strconv.Itoa(candidate))
+			candidateRootURL := "http://" + candidateAddress + "/"
+			candidateURL := candidateRootURL + "app/"
+			listener, err = net.Listen("tcp", candidateAddress)
+			if err == nil {
+				address, rootURL, url, *port = candidateAddress, candidateRootURL, candidateURL, candidate
+				fmt.Printf("Port %d is in use; using %d instead.\n", requestedPort, candidate)
+				break
+			}
+			if existingFocalFolio(candidateRootURL) {
+				fmt.Printf("Focal Folio is already running at %s\n", candidateURL)
+				if openErr := openBrowser(candidateURL); openErr != nil {
+					fmt.Printf("Open this address in your browser: %s\n", candidateURL)
+				}
+				return
+			}
+		}
+	}
 	if err != nil {
 		log.Fatalf("could not start Focal Folio on %s: %v\nIf that port is in use, try: focal-folio --port 4174", address, err)
 	}
 
 	server := &http.Server{
 		Addr:              address,
-		Handler:           withSecurityHeaders(http.FileServer(http.Dir(webRoot))),
+		Handler:           studioHandler(webRoot),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 	serveResult := make(chan error, 1)
@@ -114,6 +143,44 @@ func findWebRoot() (string, error) {
 func fileExists(path string) bool {
 	info, err := os.Stat(path)
 	return err == nil && !info.IsDir()
+}
+
+// studioHandler exposes only the dashboard and the assets it needs. The
+// repository's separate product website is never served by the local app.
+func studioHandler(webRoot string) http.Handler {
+	assets := map[string]string{
+		"app.css":         filepath.Join(webRoot, "assets", "app.css"),
+		"analysis.js":     filepath.Join(webRoot, "assets", "analysis.js"),
+		"storage.js":      filepath.Join(webRoot, "assets", "storage.js"),
+		"app.js":          filepath.Join(webRoot, "assets", "app.js"),
+		"register-sw.js":  filepath.Join(webRoot, "assets", "register-sw.js"),
+		"mark.svg":        filepath.Join(webRoot, "assets", "mark.svg"),
+		"sample-coast.jpg": filepath.Join(webRoot, "assets", "sample-coast.jpg"),
+	}
+	return withSecurityHeaders(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			w.Header().Set("Allow", "GET, HEAD")
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		switch r.URL.Path {
+		case "/", "/index.html", "/app", "/app/", "/app/index.html":
+			http.ServeFile(w, r, filepath.Join(webRoot, "app", "index.html"))
+		case "/manifest.webmanifest":
+			http.ServeFile(w, r, filepath.Join(webRoot, "manifest.webmanifest"))
+		case "/service-worker.js":
+			http.ServeFile(w, r, filepath.Join(webRoot, "service-worker.js"))
+		default:
+			if strings.HasPrefix(r.URL.Path, "/assets/") {
+				name := strings.TrimPrefix(r.URL.Path, "/assets/")
+				if file, ok := assets[name]; ok {
+					http.ServeFile(w, r, file)
+					return
+				}
+			}
+			http.NotFound(w, r)
+		}
+	}))
 }
 
 func existingFocalFolio(url string) bool {

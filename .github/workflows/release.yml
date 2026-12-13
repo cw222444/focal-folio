@@ -35,8 +35,10 @@ jobs:
             goos="$(echo "$target" | cut -d/ -f1)"
             goarch="$(echo "$target" | cut -d/ -f2)"
             package="dist/packages/$goos-$goarch"
-            mkdir -p "$package/focal-folio/bin" "$package/focal-folio/web"
-            cp -R app assets downloads index.html manifest.webmanifest service-worker.js "$package/focal-folio/web/"
+            mkdir -p "$package/focal-folio/bin" "$package/focal-folio/web/assets"
+            cp -R app "$package/focal-folio/web/"
+            cp assets/app.css assets/analysis.js assets/storage.js assets/app.js assets/register-sw.js assets/mark.svg assets/sample-coast.jpg "$package/focal-folio/web/assets/"
+            cp manifest.webmanifest service-worker.js "$package/focal-folio/web/"
             extension=""
             if [ "$goos" = "windows" ]; then extension=".exe"; fi
             GOOS="$goos" GOARCH="$goarch" CGO_ENABLED=0 go build \

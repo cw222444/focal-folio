@@ -2,7 +2,7 @@
   "name": "Focal Folio",
   "short_name": "Focal Folio",
   "description": "A private, offline painting reference studio.",
-  "start_url": "./app/",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111214",

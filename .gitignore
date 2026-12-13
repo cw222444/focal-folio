@@ -1,5 +1,11 @@
 .DS_Store
 .wrangler/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
 node_modules/
 __pycache__/
 *.py[cod]
