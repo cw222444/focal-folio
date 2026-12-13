@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/preview.svg" alt="Focal Folio dashboard preview showing a coastal reference with color notes and composition guides">
+  <img src="./docs/workspace-preview.svg" alt="Focal Folio dashboard preview showing a coastal reference with color notes and composition guides">
 </p>
 
 ## Start here
