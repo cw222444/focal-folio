@@ -1,0 +1,11 @@
+{
+  "name": "Focal Folio",
+  "short_name": "Focal Folio",
+  "description": "A private, offline painting reference studio.",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111214",
+  "theme_color": "#111214",
+  "icons": [{ "src": "./assets/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111214">
+    <meta name="description" content="A private, offline-ready painting reference studio.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+    <title>Focal Folio Studio</title>
+    <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <link rel="stylesheet" href="../assets/app.css">
+    <script defer src="../assets/analysis.js"></script>
+    <script defer src="../assets/storage.js"></script>
+    <script defer src="../assets/app.js"></script>
+  </head>
+  <body class="studio dark-theme">
+    <header class="app-header">
+      <div class="header-side"><a class="icon-button back-button" href="../" aria-label="Back to Focal Folio website" title="Back to website"><span aria-hidden="true">←</span></a></div>
+      <a class="app-title" href="./" aria-label="Focal Folio Studio home"><img src="../assets/mark.svg" alt="" width="25" height="25"><span>Focal Folio</span><span class="title-divider"></span><span class="title-subtitle">Painting reference studio</span></a>
+      <div class="header-side header-right">
+        <button class="icon-button" id="settings-button" type="button" aria-label="Open settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4Z"/><path d="m19.2 13.9 1.1.8-1.3 2.3-1.3-.5a7.7 7.7 0 0 1-1.5.9l-.2 1.4h-2.7l-.2-1.4a7.7 7.7 0 0 1-1.5-.9l-1.3.5-1.3-2.3 1.1-.8a7.6 7.6 0 0 1 0-1.8l-1.1-.8 1.3-2.3 1.3.5a7.7 7.7 0 0 1 1.5-.9l.2-1.4h2.7l.2 1.4a7.7 7.7 0 0 1 1.5.9l1.3-.5 1.3 2.3-1.1.8a7.6 7.6 0 0 1 0 1.8Z" transform="translate(-2 -1)"/></svg></button>
+        <button class="icon-button" id="more-button" type="button" aria-label="More options" title="More options"><span aria-hidden="true">⋮</span></button>
+        <div class="menu-popover" id="more-menu" hidden><button type="button" data-action="open">Open another image</button><button type="button" data-action="sample">Load sample image</button><button type="button" data-action="clear">Close current image</button><a href="../#privacy">Privacy and offline use</a></div>
+      </div>
+    </header>
+
+    <main class="studio-layout">
+      <nav class="view-rail" aria-label="Study views">
+        <p class="rail-label">Study view</p>
+        <div class="view-list">
+          <button class="view-button is-active" type="button" data-mode="normal"><span class="view-icon icon-normal" aria-hidden="true"><i></i></span><span>Normal</span><kbd>1</kbd></button>
+          <button class="view-button" type="button" data-mode="values"><span class="view-icon icon-values" aria-hidden="true"><i></i></span><span>Values</span><kbd>2</kbd></button>
+          <button class="view-button" type="button" data-mode="simplify"><span class="view-icon icon-simplify" aria-hidden="true"><i></i></span><span>Simplify</span><kbd>3</kbd></button>
+          <button class="view-button" type="button" data-mode="notan"><span class="view-icon icon-notan" aria-hidden="true"><i></i></span><span>Notan</span><kbd>4</kbd></button>
+          <button class="view-button" type="button" data-mode="temperature"><span class="view-icon icon-temperature" aria-hidden="true"><i></i></span><span>Temp</span><kbd>5</kbd></button>
+        </div>
+        <div class="rail-footer"><span class="rail-indicator"></span><span>Local workspace</span></div>
+      </nav>
+
+      <section class="studio-main" aria-label="Reference workspace">
+        <div class="stage" id="stage">
+          <canvas id="study-canvas" aria-label="Painting reference image. Click to sample a color." tabindex="0"></canvas>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="34" rx="5"/><circle cx="17" cy="18" r="3.5"/><path d="m8 36 11-11 7 7 5-5 9 9"/></svg></div>
+            <h1>Make a little room to look</h1>
+            <p>Open a photo to explore its colors, values, and shapes.</p>
+            <div class="empty-actions"><button class="primary-button" id="open-image" type="button"><span aria-hidden="true">＋</span> Choose a photo</button><button class="text-button" id="load-sample" type="button">Try the sample image</button></div>
+            <span class="privacy-note"><span aria-hidden="true">⌑</span> Your image stays on this device</span>
+          </div>
+          <div class="stage-toolbar" id="stage-toolbar" hidden>
+            <button class="canvas-tool" id="picker-button" type="button" title="Pick a color from the image" aria-label="Pick a color from the image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.1 6.3 3.6 3.6M4 20l3.8-.8L19 8a2.55 2.55 0 0 0-3.6-3.6L4.2 15.6 4 20Z"/></svg></button>
+            <button class="canvas-tool" id="fit-button" type="button" title="Fit image to view" aria-label="Fit image to view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5m13-5v5h-5"/><path d="M8 8h8v8H8z"/></svg></button>
+          </div>
+          <div class="stage-hint" id="stage-hint" hidden>Click the image to pick a color</div>
+        </div>
+        <div class="picked-row" id="picked-row" hidden>
+          <div class="picked-heading"><span>Picked colors</span><span id="pick-count">0 / 24</span></div>
+          <div class="picked-colors" id="picked-colors" aria-label="Picked colors"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="tool-panel" id="tool-panel" aria-label="View controls" hidden>
+      <div class="panel-handle" aria-hidden="true"></div>
+      <div class="panel-header"><div><p class="panel-kicker" id="panel-kicker">Study view</p><h2 id="panel-title">Display</h2></div><button class="panel-close" id="panel-close" type="button" aria-label="Close panel">×</button></div>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+    <footer class="bottom-bar">
+      <div class="bottom-left"><button class="tool-button" id="display-action" type="button"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Display</span></button></div>
+      <div class="bottom-center">
+        <button class="tool-button" id="extract-action" type="button" disabled><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8m-7.2 7.2-2.8 2.8"/><circle cx="12" cy="12" r="3"/></svg><span>Extract</span></button>
+        <button class="tool-button" id="mix-action" type="button" disabled><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 20h10M8 4v5l8 6v5M16 4v5l-8 6"/><circle cx="8" cy="4" r="1.5"/><circle cx="16" cy="4" r="1.5"/><circle cx="8" cy="20" r="1.5"/><circle cx="16" cy="20" r="1.5"/></svg><span>Mix</span></button>
+        <button class="tool-button" id="select-action" type="button" disabled><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/><path d="m16 15 3 3-3 3"/></svg><span>Select</span></button>
+      </div>
+      <div class="bottom-right"><button class="tool-button tool-export" id="export-action" type="button" disabled><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Export</span></button></div>
+    </footer>
+    <input type="file" id="image-input" accept="image/*" hidden>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="dialog-backdrop" id="dialog-backdrop" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section></div>
+    <script defer src="../assets/register-sw.js"></script>
+  </body>
+</html>

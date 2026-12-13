@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2ec">
+    <meta name="description" content="A quiet, private workspace for studying color, shape, and value in your painting references. Free, local, and offline-ready.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+    <title>Focal Folio — See your reference differently</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./assets/site.css">
+  </head>
+  <body class="marketing">
+    <header class="site-nav">
+      <a class="wordmark" href="./" aria-label="Focal Folio home">
+        <img src="./assets/mark.svg" alt="" width="30" height="30">
+        <span>focal folio</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#features">What it does</a>
+        <a href="#privacy">Privacy</a>
+        <a class="nav-cta" href="https://github.com/cw222444/focal-folio#local-dashboard">Get the local tools <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> A painting study tool that stays yours</p>
+          <h1>See the shapes<br><em>Find the color</em></h1>
+          <p class="hero-lede">A calm set of tools for looking closely at a reference. Run the browser dashboard on your own machine or bring the same studies into GIMP 3.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="https://github.com/cw222444/focal-folio">View the open-source project <span aria-hidden="true">↗</span></a>
+            <a class="quiet-link" href="#features">Explore the tools <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="tiny-lock" aria-hidden="true">⌑</span> No account · No uploads · No subscriptions</div>
+        </div>
+        <div class="hero-art" aria-label="A coastal village reference image shown in Focal Folio">
+          <div class="art-frame">
+            <img src="./assets/sample-coast.jpg" alt="A sunlit coastal village, sea, and hillside used as a painting reference">
+            <div class="art-overlay" aria-hidden="true">
+              <div class="art-topline"><span><i></i> Study 01</span><span>Color map</span></div>
+              <div class="art-marker marker-one"></div><div class="art-marker marker-two"></div><div class="art-marker marker-three"></div>
+              <div class="art-swatches"><span style="--sw:#d8a46b"></span><span style="--sw:#86936e"></span><span style="--sw:#427f9a"></span><span style="--sw:#dae1d7"></span></div>
+            </div>
+          </div>
+          <div class="art-caption"><span>01 / 05</span><span>One image, a few useful questions.</span></div>
+        </div>
+      </section>
+
+      <section class="intro-band" id="features">
+        <div class="section-kicker">A little more clarity</div>
+        <div class="intro-grid">
+          <h2>Less noise<br><em>More painting</em></h2>
+          <p>Focal Folio gives painters two ways to study a reference: a browser dashboard that runs locally from the repository, and a GIMP 3 plugin that creates editable study layers.</p>
+        </div>
+      </section>
+
+      <section class="feature-grid" aria-label="Focal Folio tools">
+        <article class="feature-card feature-card-image">
+          <div class="feature-visual values-visual"><span class="sun"></span><span class="ridge ridge-back"></span><span class="ridge ridge-front"></span><span class="water"></span><span class="value-caption">Light · Mid · Dark</span></div>
+          <div class="feature-meta"><span>01 — Values</span><span>Find the structure</span></div>
+          <h3>Read the light</h3>
+          <p>Reduce your reference to a few clear value steps. See whether the composition still holds when color falls away.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-visual shapes-visual"><span class="shape shape-a"></span><span class="shape shape-b"></span><span class="shape shape-c"></span><span class="shape shape-d"></span><span class="shape shape-e"></span></div>
+          <div class="feature-meta"><span>02 — Shapes</span><span>Make a block-in</span></div>
+          <h3>Keep the big shapes</h3>
+          <p>Dial back the detail until the broad masses are easy to see. A useful first step for any painting.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-visual swatch-visual"><div class="swatch-card"><span style="--sw:#d9ac7c"></span><span style="--sw:#b96f4d"></span><span style="--sw:#617c65"></span><span style="--sw:#3d7889"></span><span style="--sw:#dedbd0"></span><div class="swatch-label">Palette notes <b>5 colors</b></div></div></div>
+          <div class="feature-meta"><span>03 — Color</span><span>Build a palette</span></div>
+          <h3>Notice what repeats</h3>
+          <p>Pick colors by hand or pull out a quick set. Each color keeps its place on the reference.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-visual composition-visual"><div class="composition-grid" aria-hidden="true"></div><svg class="composition-spiral" viewBox="0 0 180 140" aria-hidden="true"><path d="M24 14h132v104H90V66H58V38h50v42h29V53h-20V27H72v26H44v40h50v41"/></svg></div>
+          <div class="feature-meta"><span>04 — Composition</span><span>Find a focal point</span></div>
+          <h3>Check the balance</h3>
+          <p>Lay the rule of thirds or a golden Fibonacci spiral over your reference. Turn on either guide, or use both as you plan the crop and focal point.</p>
+        </article>
+        <article class="feature-card feature-card-wide">
+          <div class="feature-visual temp-visual"><div class="temp-half temp-cool"></div><div class="temp-half temp-warm"></div><span class="temp-line"></span><span class="temp-label">Cool shadows <b>Warm light</b></span></div>
+          <div class="feature-meta"><span>05 — Temperature</span><span>Compare the mood</span></div>
+          <h3>Feel the warmth shift</h3>
+          <p>See warm and cool relationships as a map, then move the balance until the light in your reference makes sense.</p>
+        </article>
+      </section>
+
+      <section class="plugin-section" id="gimp">
+        <div class="plugin-copy">
+          <p class="section-kicker">A place in your painting workflow</p>
+          <h2>Bring the study<br><em>into GIMP</em></h2>
+          <p>Use the same local value, shape, notan, and temperature studies from inside GIMP 3. The plugin runs on your computer and works on Windows, macOS, and Linux.</p>
+          <a class="button button-dark" href="./downloads/focal-folio-gimp-plugin.zip" download>Download the GIMP plugin <span aria-hidden="true">↓</span></a>
+          <a class="plugin-guide" href="./downloads/gimp/">View installation steps</a>
+        </div>
+        <div class="plugin-card" aria-label="GIMP 3 plugin supported on Windows, macOS, and Linux">
+          <img src="./assets/mark.svg" alt="" width="42" height="42">
+          <div><strong>Focal Folio for GIMP</strong><span>GIMP 3 · Windows · macOS · Linux</span></div>
+          <span class="plugin-local"><i></i> Runs locally</span>
+        </div>
+      </section>
+
+      <section class="privacy-section" id="privacy">
+        <div class="privacy-mark"><img src="./assets/mark.svg" alt="" width="54" height="54"></div>
+        <div>
+          <p class="section-kicker">Made for the quiet part</p>
+          <h2>Your images stay <em>with you</em></h2>
+          <p>The dashboard and plugin process image pixels on your computer. They make no API calls and need no account. The public website is a static product showcase; the working dashboard is included in the open-source repository for local use.</p>
+        </div>
+        <a class="button button-outline" href="https://github.com/cw222444/focal-folio#local-dashboard">Get the local dashboard <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="./"><img src="./assets/mark.svg" alt="" width="24" height="24"><span>focal folio</span></a>
+      <p>An independent, open-source painting reference tool.</p>
+      <div><a href="./downloads/focal-folio-gimp-plugin.zip" download>GIMP plugin</a><a href="./downloads/gimp/">Installation</a><a href="https://github.com/cw222444/focal-folio">GitHub</a></div>
+      <small>© 2026 Focal Folio</small>
+    </footer>
+  </body>
+</html>
