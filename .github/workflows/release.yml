@@ -1,0 +1,65 @@
+name: Build desktop launchers
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Check launcher source
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Package Windows, macOS, and Linux builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/packages
+          for target in darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            goos="$(echo "$target" | cut -d/ -f1)"
+            goarch="$(echo "$target" | cut -d/ -f2)"
+            package="dist/packages/$goos-$goarch"
+            mkdir -p "$package/focal-folio/bin" "$package/focal-folio/web"
+            cp -R app assets downloads index.html manifest.webmanifest service-worker.js "$package/focal-folio/web/"
+            extension=""
+            if [ "$goos" = "windows" ]; then extension=".exe"; fi
+            GOOS="$goos" GOARCH="$goarch" CGO_ENABLED=0 go build \
+              -trimpath \
+              -ldflags "-s -w -X main.version=$GITHUB_REF_NAME" \
+              -o "$package/focal-folio/bin/focal-folio$extension" \
+              ./cmd/focal-folio
+            if [ "$goos" = "windows" ]; then
+              (cd "$package" && zip -qr "../../focal-folio-$goos-$goarch.zip" focal-folio)
+            else
+              tar -C "$package" -czf "dist/focal-folio-$goos-$goarch.tar.gz" focal-folio
+            fi
+          done
+          cp downloads/focal-folio-gimp-plugin.zip dist/focal-folio-gimp-plugin.zip
+          cd dist
+          sha256sum focal-folio-*.tar.gz focal-folio-*.zip > checksums.txt
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/focal-folio-*.tar.gz \
+            dist/focal-folio-*.zip \
+            dist/checksums.txt \
+            --title "Focal Folio $GITHUB_REF_NAME" \
+            --notes "Cross-platform local dashboard launchers. The app runs on this computer and does not make API calls."

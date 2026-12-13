@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 880" role="img" aria-labelledby="title desc">
+  <title id="title">Focal Folio local painting reference dashboard preview</title>
+  <desc id="desc">A dark local workspace showing a coastal reference, composition guides, study modes, and extracted color notes.</desc>
+  <rect width="1440" height="880" rx="30" fill="#e9e3d7"/>
+  <rect x="24" y="24" width="1392" height="832" rx="22" fill="#171918"/>
+  <path d="M24 46a22 22 0 0 1 22-22h1348a22 22 0 0 1 22 22v52H24Z" fill="#202320"/>
+  <circle cx="55" cy="60" r="7" fill="#82614d"/><circle cx="79" cy="60" r="7" fill="#827550"/><circle cx="103" cy="60" r="7" fill="#61755e"/>
+  <rect x="652" y="43" width="164" height="34" rx="17" fill="#2a2e2a"/>
+  <rect x="666" y="51" width="18" height="18" rx="6" fill="#e6dfd2"/>
+  <path d="M675 52v15m-5-10h10m-10 5h10" stroke="#34413a" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="692" y="66" fill="#eeeae1" font-family="Arial,sans-serif" font-size="15" font-weight="600">Focal Folio</text>
+  <rect x="1312" y="43" width="72" height="34" rx="17" fill="#26322c"/>
+  <circle cx="1330" cy="60" r="4" fill="#8da37f"/>
+  <text x="1340" y="64" fill="#c3c9bd" font-family="Arial,sans-serif" font-size="11">Local</text>
+
+  <rect x="48" y="120" width="216" height="690" rx="14" fill="#1d201f" stroke="#303532"/>
+  <text x="72" y="159" fill="#8e938b" font-family="Arial,sans-serif" font-size="13">Study views</text>
+  <rect x="64" y="180" width="184" height="62" rx="10" fill="#333e35" stroke="#78826c"/>
+  <circle cx="92" cy="211" r="13" fill="#c28a61"/>
+  <path d="M86 211h12M92 205v12" stroke="#282a25" stroke-width="1.5"/>
+  <text x="116" y="207" fill="#f0ede5" font-family="Arial,sans-serif" font-size="14" font-weight="600">Normal</text>
+  <text x="116" y="225" fill="#adb1a7" font-family="Arial,sans-serif" font-size="11">Full color</text>
+  <g font-family="Arial,sans-serif" font-size="13" fill="#a6aaa1">
+    <circle cx="92" cy="279" r="12" fill="#292d2a"/><text x="116" y="284">Values</text>
+    <circle cx="92" cy="333" r="12" fill="#292d2a"/><text x="116" y="338">Simplify</text>
+    <circle cx="92" cy="387" r="12" fill="#292d2a"/><text x="116" y="392">Notan</text>
+    <circle cx="92" cy="441" r="12" fill="#292d2a"/><text x="116" y="446">Temperature</text>
+  </g>
+  <path d="M64 488h184" stroke="#303532"/>
+  <text x="72" y="522" fill="#838980" font-family="Arial,sans-serif" font-size="11">REFERENCE</text>
+  <text x="72" y="551" fill="#d3d4cc" font-family="Arial,sans-serif" font-size="13">Coastal village.jpg</text>
+  <text x="72" y="577" fill="#8e938b" font-family="Arial,sans-serif" font-size="11">Saved on this device</text>
+  <circle cx="79" cy="770" r="5" fill="#8da37f"/>
+  <text x="94" y="774" fill="#9da39a" font-family="Arial,sans-serif" font-size="11">Offline ready</text>
+
+  <rect x="280" y="120" width="828" height="548" rx="14" fill="#101211" stroke="#303532"/>
+  <rect x="298" y="138" width="792" height="512" rx="8" fill="#a9c7cc"/>
+  <rect x="298" y="138" width="792" height="206" rx="8" fill="#9dbdc4"/>
+  <path d="M298 375 430 246l132 104 127-141 146 130 109-95 146 121v285H298Z" fill="#667f70"/>
+  <path d="M298 450 444 330l121 92 147-126 117 117 123-101 138 90v248H298Z" fill="#43594d"/>
+  <path d="M298 523 407 474l123 48 112-71 134 77 91-42 121 59v169H298Z" fill="#b98a57"/>
+  <path d="M298 570 472 557l115-76 101 36 99-68 113 67 190 8v190H298Z" fill="#417b83"/>
+  <path d="M298 601 450 584l77 20 97-33 72 25 92-40 130 27 108-18 64 21v93H298Z" fill="#355e66"/>
+  <g fill="#e4d5b4">
+    <path d="m430 420 46-51 52 3 27 48v44h-125Z"/><path d="m544 390 43-56 55 5 29 51v50H544Z"/>
+    <path d="m667 431 47-58 61 5 25 45v43H667Z"/><path d="m818 386 50-48 59 8 31 41v39H818Z"/>
+    <path d="m456 497 43-38 47 6 23 34v29H456Z"/><path d="m620 496 50-41 52 5 25 39v31H620Z"/>
+    <path d="m772 478 47-46 52 7 21 40v32H772Z"/><path d="m934 476 42-35 50 8 18 38v28H934Z"/>
+  </g>
+  <g fill="#984f39">
+    <path d="m424 420 53-61 60 7-9 14-51-2-42 48Z"/><path d="m537 390 51-66 61 8-10 14-51-4-42 50Z"/>
+    <path d="m659 431 56-67 67 10-9 14-57-7-46 51Z"/><path d="m810 386 57-57 66 11-8 14-55-9-48 45Z"/>
+  </g>
+  <g stroke="#f7e7c5" stroke-width="2" opacity=".82">
+    <path d="M562 138v512M826 138v512M298 309h792M298 479h792"/>
+    <path d="M405 173h516v341H663V344H535v-85h216v170h128V344h-86V216H577v128H449v170h257v171"/>
+  </g>
+  <rect x="320" y="158" width="192" height="30" rx="7" fill="#1c221fa8"/>
+  <circle cx="338" cy="173" r="4" fill="#d5b582"/>
+  <text x="350" y="177" fill="#f2eee4" font-family="Arial,sans-serif" font-size="11">Rule of thirds · Fibonacci</text>
+  <rect x="950" y="590" width="118" height="40" rx="8" fill="#1a201fbf"/>
+  <g><rect x="961" y="600" width="22" height="20" rx="3" fill="#b98258"/><rect x="988" y="600" width="22" height="20" rx="3" fill="#617e69"/><rect x="1015" y="600" width="22" height="20" rx="3" fill="#3d7f89"/><rect x="1042" y="600" width="16" height="20" rx="3" fill="#ddd1b4"/></g>
+
+  <rect x="1124" y="120" width="268" height="548" rx="14" fill="#1d201f" stroke="#303532"/>
+  <text x="1148" y="157" fill="#8c9289" font-family="Arial,sans-serif" font-size="11">WORKSPACE</text>
+  <text x="1148" y="190" fill="#f0ede5" font-family="Arial,sans-serif" font-size="18" font-weight="600">Display</text>
+  <path d="M1148 208h220" stroke="#333834"/>
+  <text x="1148" y="237" fill="#abb0a7" font-family="Arial,sans-serif" font-size="12">Composition guides</text>
+  <rect x="1148" y="255" width="19" height="19" rx="4" fill="#b78362"/><path d="m1153 264 4 4 7-8" fill="none" stroke="#20221e" stroke-width="2"/>
+  <text x="1178" y="269" fill="#e7e5de" font-family="Arial,sans-serif" font-size="12">Rule of thirds</text>
+  <rect x="1148" y="290" width="19" height="19" rx="4" fill="#b78362"/><path d="m1153 299 4 4 7-8" fill="none" stroke="#20221e" stroke-width="2"/>
+  <text x="1178" y="304" fill="#e7e5de" font-family="Arial,sans-serif" font-size="12">Fibonacci curve</text>
+  <path d="M1148 329h220" stroke="#333834"/>
+  <text x="1148" y="358" fill="#abb0a7" font-family="Arial,sans-serif" font-size="12">Color sampling</text>
+  <g fill="#c8ccc1" font-family="Arial,sans-serif" font-size="11">
+    <text x="1148" y="389">Sample size</text><text x="1330" y="389">5 × 5</text>
+    <text x="1148" y="426">Marker size</text><text x="1330" y="426">8 px</text>
+    <text x="1148" y="463">Palette limit</text><text x="1330" y="463">24 colors</text>
+  </g>
+  <rect x="1148" y="502" width="220" height="1" fill="#333834"/>
+  <text x="1148" y="534" fill="#abb0a7" font-family="Arial,sans-serif" font-size="12">Image details</text>
+  <text x="1148" y="562" fill="#888f86" font-family="Arial,sans-serif" font-size="11">Saved locally</text>
+  <text x="1148" y="585" fill="#888f86" font-family="Arial,sans-serif" font-size="11">No network requests</text>
+
+  <rect x="280" y="684" width="1112" height="126" rx="14" fill="#1d201f" stroke="#303532"/>
+  <text x="304" y="718" fill="#92988f" font-family="Arial,sans-serif" font-size="11">COLOR NOTES · 4</text>
+  <g>
+    <rect x="304" y="735" width="72" height="45" rx="7" fill="#b98258"/><text x="389" y="753" fill="#e8e7df" font-family="Arial,sans-serif" font-size="12">Warm stone</text><text x="389" y="772" fill="#9fa49b" font-family="Arial,sans-serif" font-size="11">#B98258</text>
+    <rect x="525" y="735" width="72" height="45" rx="7" fill="#617e69"/><text x="610" y="753" fill="#e8e7df" font-family="Arial,sans-serif" font-size="12">Olive shade</text><text x="610" y="772" fill="#9fa49b" font-family="Arial,sans-serif" font-size="11">#617E69</text>
+    <rect x="746" y="735" width="72" height="45" rx="7" fill="#3d7f89"/><text x="831" y="753" fill="#e8e7df" font-family="Arial,sans-serif" font-size="12">Sea light</text><text x="831" y="772" fill="#9fa49b" font-family="Arial,sans-serif" font-size="11">#3D7F89</text>
+    <rect x="967" y="735" width="72" height="45" rx="7" fill="#ddd1b4"/><text x="1052" y="753" fill="#e8e7df" font-family="Arial,sans-serif" font-size="12">Sunlit plaster</text><text x="1052" y="772" fill="#9fa49b" font-family="Arial,sans-serif" font-size="11">#DDD1B4</text>
+  </g>
+</svg>

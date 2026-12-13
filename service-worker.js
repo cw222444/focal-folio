@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "focal-folio-offline-v7";
+const CACHE_NAME = "focal-folio-offline-v8";
 const ROOT = new URL("./", self.registration.scope);
 const PATHS = [
   "", "index.html", "app/", "app/index.html", "manifest.webmanifest",

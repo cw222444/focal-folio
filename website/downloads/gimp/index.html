@@ -3,40 +3,69 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f2ec">
-    <meta name="description" content="Install the local Focal Folio plug-in for GIMP 3 on Windows, macOS, or Linux.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
-    <title>Install the GIMP plugin — Focal Folio</title>
+    <meta name="theme-color" content="#f4f0e7">
+    <meta name="description" content="Install the Focal Folio GIMP 3 plug-in on Windows, macOS, or Linux.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>GIMP 3 installation — Focal Folio</title>
     <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../assets/site.css">
   </head>
   <body class="marketing install-page">
-    <header class="site-nav">
-      <a class="wordmark" href="../../" aria-label="Focal Folio home"><img src="../../assets/mark.svg" alt="" width="30" height="30"><span>focal folio</span></a>
-      <nav aria-label="Main navigation"><a href="../../">Home</a><a class="nav-cta" href="../../downloads/focal-folio-gimp-plugin.zip" download>Download plugin <span aria-hidden="true">↓</span></a></nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="wordmark" href="../../" aria-label="Focal Folio home"><img src="../../assets/mark.svg" alt="" width="34" height="34"><span>Focal Folio</span></a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="../../">Showcase</a>
+          <a href="#install">Install steps</a>
+          <a class="header-cta" href="../focal-folio-gimp-plugin.zip" download>Download plug-in <span aria-hidden="true">↓</span></a>
+        </nav>
+        <details class="mobile-menu">
+          <summary aria-label="Open navigation">Menu</summary>
+          <nav aria-label="Mobile navigation"><a href="../../">Showcase</a><a href="#install">Install steps</a><a href="../focal-folio-gimp-plugin.zip" download>Download plug-in</a></nav>
+        </details>
+      </div>
     </header>
-    <main class="install-main">
-      <p class="section-kicker">GIMP 3 · Windows · macOS · Linux</p>
-      <h1>Bring a study<br><em>into your image</em></h1>
-      <p class="install-lede">Focal Folio adds four local reference filters to GIMP. Each one makes a new layer so you can compare it with your original.</p>
-      <a class="button button-dark" href="../focal-folio-gimp-plugin.zip" download>Download the GIMP plugin <span aria-hidden="true">↓</span></a>
-      <section class="install-steps" aria-labelledby="install-title">
-        <h2 id="install-title">Install it once</h2>
+
+    <main class="install-main" id="main">
+      <p class="eyebrow"><span class="eyebrow-rule"></span> GIMP 3 · Windows · macOS · Linux</p>
+      <h1>Put a study<br>on its own layer.</h1>
+      <p class="install-lede">Focal Folio adds four local reference filters to GIMP. Each one creates a new layer above your selection, so the original image stays untouched.</p>
+      <div class="install-download">
+        <a class="button button-primary" href="../focal-folio-gimp-plugin.zip" download>Download the GIMP plug-in <span aria-hidden="true">↓</span></a>
+        <span>One source package for all three systems</span>
+      </div>
+
+      <section class="install-steps" id="install" aria-labelledby="install-title">
+        <p class="eyebrow"><span class="eyebrow-rule"></span> Set it up once</p>
+        <h2 id="install-title">Install the plug-in</h2>
         <ol>
-          <li>Close GIMP and download the ZIP above.</li>
-          <li>Extract the <code>focal-folio</code> folder into the GIMP 3 plug-ins folder for your system.</li>
-          <li>On macOS or Linux, open Terminal in that folder and run <code>chmod u+x focal-folio.py</code>.</li>
-          <li>Start GIMP again, open an RGB image, select one layer, then choose <strong>Colors → Focal Folio</strong>.</li>
+          <li><span>01</span><div><strong>Close GIMP and download the ZIP.</strong><p>Use the button above, then open the downloaded archive.</p></div></li>
+          <li><span>02</span><div><strong>Move the <code>focal-folio</code> folder into GIMP's plug-ins folder.</strong><p>Choose the folder for your operating system below. Keep <code>focal-folio.py</code> inside that folder.</p></div></li>
+          <li><span>03</span><div><strong>On macOS or Linux, allow the plug-in to run.</strong><p>Open Terminal in the plug-in folder and run <code>chmod u+x focal-folio.py</code>.</p></div></li>
+          <li><span>04</span><div><strong>Restart GIMP and run a filter.</strong><p>Open an RGB image, select one layer, then choose <strong>Colors → Focal Folio</strong>.</p></div></li>
         </ol>
       </section>
-      <section class="install-paths" aria-label="Plug-in folders by system">
-        <details><summary>Windows</summary><p><code>%APPDATA%\GIMP\3.0\plug-ins\</code></p></details>
-        <details><summary>macOS</summary><p><code>~/Library/Application Support/GIMP/3.0/plug-ins/</code></p></details>
-        <details><summary>Linux</summary><p><code>~/.config/GIMP/3.0/plug-ins/</code></p></details>
+
+      <section class="install-paths" aria-labelledby="paths-title">
+        <div class="paths-heading"><p class="eyebrow"><span class="eyebrow-rule"></span> Choose your system</p><h2 id="paths-title">Plug-in folders</h2></div>
+        <details><summary>Windows</summary><p>Paste this path into File Explorer:</p><code>%APPDATA%\GIMP\3.0\plug-ins\</code></details>
+        <details><summary>macOS</summary><p>Open this folder in Finder:</p><code>~/Library/Application Support/GIMP/3.0/plug-ins/</code></details>
+        <details><summary>Linux</summary><p>Open this folder in your file manager:</p><code>~/.config/GIMP/3.0/plug-ins/</code></details>
       </section>
-      <p class="install-note">GIMP uses a profile folder with a version number. If yours differs, find the active folder in Preferences → Folders → Plug-ins. This plugin requires GIMP 3 and is not compatible with GIMP 2.10.</p>
-      <a class="quiet-link" href="../../">← Back to Focal Folio</a>
+
+      <aside class="install-note">
+        <strong>If you do not see the plug-in folder</strong>
+        <p>GIMP uses a profile folder with a version number. Find the active location in <code>Edit → Preferences → Folders → Plug-ins</code> (on macOS, <code>GIMP → Settings → Folders → Plug-ins</code>). This plug-in requires GIMP 3 and does not support GIMP 2.10.</p>
+      </aside>
+
+      <a class="text-link install-back" href="../../">← Back to the Focal Folio showcase</a>
     </main>
-    <footer class="site-footer"><a class="wordmark" href="../../"><img src="../../assets/mark.svg" alt="" width="24" height="24"><span>focal folio</span></a><p>Open source. Private by design.</p><small>MIT License</small></footer>
+
+    <footer class="site-footer">
+      <a class="wordmark" href="../../"><img src="../../assets/mark.svg" alt="" width="28" height="28"><span>Focal Folio</span></a>
+      <p>Open-source painting reference tools <span>·</span> MIT License</p>
+      <nav aria-label="Footer links"><a href="../../">Showcase</a><a href="https://github.com/cw222444/focal-folio">GitHub source</a></nav>
+    </footer>
   </body>
 </html>

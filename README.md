@@ -1,64 +1,121 @@
-# Focal Folio
+<p align="center">
+  <img src="./assets/mark.svg" width="64" height="64" alt="Focal Folio mark">
+</p>
 
-Focal Folio is an open-source painting-reference toolkit with two local tools: a browser dashboard and a GIMP 3 plug-in. Study color, value, temperature, shape, and composition from your own images, then keep the results beside your painting workflow.
+<h1 align="center">Focal Folio</h1>
 
-The dashboard and plug-in process images on your device. They do not make API calls, upload images, or require an account. The public website is a static showcase; the working dashboard is included here for local use.
+<p align="center">
+  A local painting-reference workspace for seeing color, value, shape, and composition more clearly.
+</p>
 
-## What is included
+<p align="center">
+  <a href="https://focal-folio.pages.dev">Product website</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/cw222444/focal-folio/releases/latest">Download for Windows, macOS, and Linux</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/cw222444/focal-folio/blob/main/downloads/gimp/index.html">GIMP plug-in setup</a>
+</p>
 
-- A browser dashboard for Windows, macOS, and Linux. It opens images from disk, drag-and-drop, or clipboard; analyzes and saves work locally; and exports PNG and CSV files.
-- Study views for natural color, values, simplified shapes, Notan, and warm/cool relationships.
-- Palette extraction, located color notes, an approximate screen-mix preview, and reference overlays including a grid, rule of thirds, and golden Fibonacci spiral.
-- A GIMP 3 plug-in for Windows, macOS, and Linux. Its four filters create editable result layers while preserving the selected source layer.
-- A small Cloudflare Pages showcase in [`website/`](./website/) that contains product information, plug-in downloads, and installation steps. It does not contain or serve the dashboard.
+<p align="center">
+  <img src="./docs/preview.svg" alt="Focal Folio dashboard preview showing a coastal reference with color notes and composition guides">
+</p>
 
-## Local dashboard
+## Start here
 
-There is no build step, package installation, or external dependency. From the repository root, run:
+You do not need to know GitHub. You do not need to install Python, Node, Go, or GIMP to use the browser dashboard. Choose your computer, paste one command into its terminal, and Focal Folio installs and opens.
 
-```sh
+### macOS or Linux
+
+Open Terminal and paste:
+
+~~~sh
+curl -fsSL https://raw.githubusercontent.com/cw222444/focal-folio/main/install.sh | sh
+~~~
+
+### Windows
+
+Open PowerShell and paste:
+
+~~~powershell
+irm https://raw.githubusercontent.com/cw222444/focal-folio/main/install.ps1 | iex
+~~~
+
+The first command downloads the right app for your computer, checks the download, installs it for your user, and opens the dashboard. It does not need administrator access. After it finishes, open a new terminal and type:
+
+~~~sh
+focal-folio
+~~~
+
+That command starts Focal Folio again. The terminal stays open while the dashboard is running; press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it. The app opens at <http://127.0.0.1:4173> on your computer.
+
+The installer needs an internet connection once to download the release from GitHub. After installation, the dashboard runs offline. To update later, run the same installer command again.
+
+## What you can do
+
+- Study a reference in natural color, Values, Simplify, Notan, or Temperature views.
+- Pick colors from the image, save located color notes, and export a palette as CSV.
+- Extract dominant, light-to-dark, and accent colors.
+- Preview an approximate limited-palette screen mix.
+- Add grids, markers, connectors, a rule-of-thirds guide, and a golden Fibonacci spiral.
+- Export the study view or color map as a PNG.
+- Keep images, palettes, and preferences in local browser storage.
+- Use the GIMP 3 plug-in to create non-destructive Values, Simplify, Notan, and Warm/Cool layers.
+
+## The GIMP plug-in
+
+The same plug-in package works with GIMP 3 on Windows, macOS, and Linux. GIMP itself must already be installed. The download is a small plug-in package, not a separate GIMP installer.
+
+1. Download the [Focal Folio GIMP 3 plug-in](https://github.com/cw222444/focal-folio/releases/latest/download/focal-folio-gimp-plugin.zip).
+2. Follow the [step-by-step installation guide](https://github.com/cw222444/focal-folio/blob/main/downloads/gimp/index.html).
+3. Restart GIMP and find the filters under **Colors → Focal Folio**.
+
+Each filter creates a new layer and leaves the layer you selected untouched. The plug-in is not compatible with GIMP 2.10.
+
+## Private by design
+
+Your image stays on your computer. The dashboard uses the browser's local image and storage features; the GIMP plug-in uses GIMP's included Python and GEGL tools. Neither makes API calls, uploads images, or requires an account.
+
+The website is only a product showcase. It does not host the dashboard. The installed app serves bundled files from your computer at a loopback address; the web page and image analysis continue to work without an internet connection.
+
+## Website and source
+
+- **Website:** [focal-folio.pages.dev](https://focal-folio.pages.dev)
+- **Source code:** [github.com/cw222444/focal-folio](https://github.com/cw222444/focal-folio)
+- **GIMP download:** [focal-folio-gimp-plugin.zip](https://github.com/cw222444/focal-folio/releases/latest/download/focal-folio-gimp-plugin.zip)
+- **License:** [MIT](./LICENSE)
+
+## Maintainer and contributor
+
+Created and maintained by [@cw222444](https://github.com/cw222444). Contributions and bug reports are welcome.
+
+## For contributors
+
+The standard installers are the easiest way to run the finished app. To work on the source, clone this repository and run the dashboard from its root:
+
+~~~sh
 python3 -m http.server 4173
-```
+~~~
 
-Open <http://localhost:4173/app/>. The local server enables service-worker installation and offline caching. Once loaded, the service worker keeps the bundled app and sample available offline. The image, analysis, palette, settings, and exports stay on the current device.
+Then open <http://localhost:4173/app/>. There is no package installation or build step for the dashboard. The Go launcher source is in <code>cmd/focal-folio</code>; the release workflow packages it for Windows, macOS, and Linux.
 
-The browser dashboard supports current browsers with Canvas, IndexedDB, and service-worker support. Browser storage can be cleared by the browser or the user at any time.
+The hosted Cloudflare Pages site is built from <code>website/</code> alone. That folder contains the showcase and GIMP downloads, not the dashboard.
 
-## GIMP 3 plug-in
+## Remove Focal Folio
 
-Download the platform-independent [GIMP 3 plug-in bundle](./downloads/focal-folio-gimp-plugin.zip), or read the [installation guide](./downloads/gimp/). The same Python plug-in package runs on Windows, macOS, and Linux, using the Python and GEGL bindings bundled with GIMP 3. It is not compatible with GIMP 2.10.
+On macOS or Linux, remove the installed app and command with:
 
-After installation, open an RGB image and select one layer. Use **Colors → Focal Folio** to choose a Values, Simplify, Notan, or Warm/Cool filter. Each filter makes a new layer so the original remains unchanged.
+~~~sh
+rm -rf "$HOME/.local/share/focal-folio" "$HOME/.local/bin/focal-folio"
+~~~
 
-The downloaded ZIP is the plug-in source package, not a standalone GIMP installer or a copy of GIMP. GIMP 3 must already be installed. On macOS and Linux, make `focal-folio.py` executable with `chmod u+x focal-folio.py` after extracting it.
+On Windows PowerShell, remove the app with:
 
-## Privacy and network use
+~~~powershell
+Remove-Item "$env:LOCALAPPDATA\Programs\FocalFolio" -Recurse -Force
+~~~
 
-The dashboard uses the browser's Canvas API and IndexedDB. There are no analytics, external fonts, third-party libraries, remote scripts, API calls, or background requests to external domains. The service worker caches only bundled project files from the same origin. The GIMP plug-in uses only GIMP's included Python and GEGL APIs and does not access the network.
-
-The Cloudflare Pages site is a separate static product showcase in `website/`. It contains no dashboard code or route. GitHub links only open if you follow them.
-
-## Deploy the showcase to Cloudflare Pages
-
-Set the Pages build command to none and the output directory to `website`. From the repository root, Wrangler can deploy the same folder:
-
-```sh
-npx wrangler pages project create focal-folio
-npx wrangler pages deploy website --project-name focal-folio
-```
-
-No environment variables or build step are required. Do not deploy the repository root as the Cloudflare site; that root includes the local dashboard for people running the repository themselves.
-
-## Project layout
-
-```text
-app/                      Local browser dashboard
-assets/                   Local scripts, styles, and bundled sample art
-downloads/                 GIMP plug-in download and install guide
-plugins/gimp-focal-folio/  GIMP 3 plug-in source
-website/                   Static product showcase for Cloudflare Pages
-```
+If you want to remove the command from your Windows PATH, remove the FocalFolio command folder from your user Path in **Settings → System → About → Advanced system settings → Environment Variables**.
 
 ## License
 
-MIT. See [LICENSE](./LICENSE).
+Focal Folio is open source under the MIT License. See [LICENSE](./LICENSE).
