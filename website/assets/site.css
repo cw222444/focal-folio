@@ -57,8 +57,6 @@ img { display: block; max-width: 100%; }
   gap: clamp(42px, 6vw, 88px); align-items: center;
 }
 .hero-copy { padding: 8px 0 0; }
-.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--muted); font-size: 12px; line-height: 1.4; }
-.eyebrow-rule { display: inline-block; flex: none; width: 18px; height: 1px; background: var(--clay); }
 .hero h1 {
   margin: 0; font-family: var(--serif); font-size: clamp(55px, 6.1vw, 82px);
   font-weight: 400; line-height: 1.01; letter-spacing: -.038em; text-wrap: balance;
@@ -163,18 +161,16 @@ img { display: block; max-width: 100%; }
 .composition-point { position: absolute; top: 52%; left: 66%; width: 13px; height: 13px; border: 1px solid #fff; border-radius: 50%; box-shadow: 0 0 0 5px #ffffff30; }
 .composition-caption { position: absolute; right: 12px; bottom: 12px; max-width: 290px; padding: 8px 10px; border-radius: 5px; background: #1c221edb; color: #f3efe5; font-size: 11px; line-height: 1.4; }
 .composition-copy { max-width: 440px; }
-.composition-copy .eyebrow { margin-bottom: 20px; }
 .composition-copy h2 { margin-bottom: 21px; }
-.composition-copy > p:not(.eyebrow) { color: var(--body); font-size: 15px; line-height: 1.7; }
+.composition-copy > p { color: var(--body); font-size: 15px; line-height: 1.7; }
 .composition-note { margin-top: 21px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 12px !important; }
 .gimp-section {
   width: min(100% - 64px, 1216px); margin: 88px auto 96px; padding: clamp(36px, 5vw, 64px);
   display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 84px); align-items: center;
   border: 1px solid #34413a; border-radius: 18px; background: var(--dark); color: #f0ede5;
 }
-.gimp-section .eyebrow { color: #b8beb3; }
 .gimp-copy h2 { font-size: clamp(42px, 4.8vw, 58px); }
-.gimp-copy > p:not(.eyebrow) { max-width: 500px; margin: 19px 0 25px; color: #c2c8be; font-size: 14px; line-height: 1.7; }
+.gimp-copy > p { max-width: 500px; margin: 19px 0 25px; color: #c2c8be; font-size: 14px; line-height: 1.7; }
 .gimp-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 22px; }
 .gimp-guide-link { color: #e2ddd0; text-decoration-color: #8b9388; }
 .gimp-detail { padding: 20px; border: 1px solid var(--dark-line); border-radius: 12px; background: #202722; }
@@ -193,7 +189,7 @@ img { display: block; max-width: 100%; }
   gap: clamp(40px, 8vw, 112px); align-items: center; background: var(--paper-deep);
 }
 .setup-heading h2 { font-size: clamp(42px, 4.7vw, 58px); }
-.setup-heading > p:not(.eyebrow) { max-width: 460px; color: var(--body); font-size: 14px; line-height: 1.7; }
+.setup-heading > p { max-width: 460px; color: var(--body); font-size: 14px; line-height: 1.7; }
 .setup-heading .setup-return { margin-top: 20px; color: var(--ink); }
 .setup-return code { padding: 3px 6px; border-radius: 4px; background: #dcd5c8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .93em; }
 .setup-panel { padding: 21px; border: 1px solid #d5cec1; border-radius: 12px; background: var(--paper-light); }
@@ -212,7 +208,6 @@ img { display: block; max-width: 100%; }
 }
 .privacy-mark { width: 54px; height: 54px; display: grid; place-items: center; }
 .privacy-mark img { width: 46px; height: 46px; }
-.privacy-section .eyebrow { margin-bottom: 12px; }
 .privacy-section h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; }
 .privacy-section > p { max-width: 430px; margin: 0; color: var(--body); font-size: 13px; line-height: 1.65; }
 .site-footer {
@@ -293,7 +288,7 @@ img { display: block; max-width: 100%; }
   .composition-copy { max-width: 600px; }
   .gimp-section { margin: 60px auto 68px; padding: 28px 22px; gap: 29px; border-radius: 14px; }
   .gimp-copy h2 { font-size: 45px; }
-  .gimp-copy > p:not(.eyebrow) { font-size: 13px; }
+  .gimp-copy > p { font-size: 13px; }
   .gimp-actions { align-items: flex-start; flex-direction: column; }
   .gimp-detail { padding: 13px; }
   .layer-row { grid-template-columns: 18px 30px 1fr auto; gap: 7px; font-size: 11px; }
@@ -326,13 +321,11 @@ img { display: block; max-width: 100%; }
 }
 
 .install-main { width: min(100% - 64px, 900px); min-height: 76vh; margin: 0 auto; padding: 74px 0 86px; }
-.install-main > .eyebrow { margin-bottom: 22px; }
 .install-main > h1 { max-width: 800px; margin: 0; font-family: var(--serif); font-size: clamp(52px, 7vw, 76px); font-weight: 400; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .install-lede { max-width: 650px; margin: 22px 0 25px; color: var(--body); font-size: 16px; line-height: 1.7; }
 .install-download { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
 .install-download > span { color: var(--muted); font-size: 12px; }
 .install-steps { margin-top: 62px; padding-top: 30px; border-top: 1px solid var(--line); }
-.install-steps .eyebrow { margin-bottom: 12px; }
 .install-steps h2, .paths-heading h2 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 400; line-height: 1.12; letter-spacing: -.02em; }
 .install-steps ol { margin: 27px 0 0; padding: 0; display: grid; gap: 0; list-style: none; border-top: 1px solid var(--line); }
 .install-steps li { padding: 18px 0; display: grid; grid-template-columns: 48px 1fr; gap: 13px; border-bottom: 1px solid var(--line); }
@@ -342,7 +335,6 @@ img { display: block; max-width: 100%; }
 .install-main code { padding: 3px 6px; border: 1px solid #d7d1c5; border-radius: 4px; background: #eee9df; color: #363d37; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; overflow-wrap: anywhere; }
 .install-paths { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .paths-heading { grid-column: 1 / -1; margin-bottom: 8px; }
-.paths-heading .eyebrow { margin-bottom: 11px; }
 .install-paths details { min-width: 0; padding: 15px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper-light); }
 .install-paths summary { cursor: pointer; font-size: 13px; font-weight: 550; }
 .install-paths details p { margin: 12px 0 8px; color: var(--muted); font-size: 11px; line-height: 1.5; }
