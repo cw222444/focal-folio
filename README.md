@@ -46,7 +46,7 @@ The first command downloads the right app for your computer, checks the download
 focal-folio
 ~~~
 
-That command starts Focal Folio again. The terminal stays open while the dashboard is running; press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it. The app opens at <http://127.0.0.1:4173/app/> on your computer. Its root address opens the same dashboard, not the product showcase. If the port is busy, the launcher picks the next available one and prints the address.
+That command starts Focal Folio again. The terminal stays open while the dashboard is running; press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it. The app opens at <http://127.0.0.1:4173/app/> on your computer. Its root address opens the same dashboard, not the product showcase. If the port is busy, the launcher warns that another port is a separate browser workspace before opening it. Saved studies at the original address remain in the same browser profile; reopen that address when its port is free.
 
 The installer needs an internet connection once to download the release from GitHub. After installation, the dashboard runs offline. To update later, run the same installer command again. The local address opens only the studio; the product website is not part of the installed app.
 

@@ -65,4 +65,4 @@ jobs:
             dist/focal-folio-*.zip \
             dist/checksums.txt \
             --title "Focal Folio $GITHUB_REF_NAME" \
-            --notes "Cross-platform local dashboard launchers. The app runs on this computer and does not make API calls."
+            --notes "Cross-platform local dashboard launchers. The app runs on this computer and does not make API calls. If the default port is busy, the launcher warns that an alternate port uses a separate browser workspace and explains how to return to the original address."

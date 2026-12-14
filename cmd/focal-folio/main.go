@@ -39,6 +39,8 @@ func main() {
 	if *port < 1 || *port > 65535 {
 		log.Fatal("port must be between 1 and 65535")
 	}
+	requestedPort := *port
+	usingAlternatePort := false
 
 	webRoot, err := findWebRoot()
 	if err != nil {
@@ -59,7 +61,6 @@ func main() {
 
 	listener, err := net.Listen("tcp", address)
 	if err != nil && !portWasExplicit {
-		requestedPort := *port
 		lastPort := min(requestedPort+20, 65535)
 		for candidate := requestedPort + 1; candidate <= lastPort; candidate++ {
 			candidateAddress := net.JoinHostPort("127.0.0.1", strconv.Itoa(candidate))
@@ -68,10 +69,11 @@ func main() {
 			listener, err = net.Listen("tcp", candidateAddress)
 			if err == nil {
 				address, rootURL, url, *port = candidateAddress, candidateRootURL, candidateURL, candidate
-				fmt.Printf("Port %d is in use; using %d instead.\n", requestedPort, candidate)
+				usingAlternatePort = true
 				break
 			}
 			if existingFocalFolio(candidateRootURL) {
+				warnAlternatePort(requestedPort, candidate, candidateURL)
 				fmt.Printf("Focal Folio is already running at %s\n", candidateURL)
 				if openErr := openBrowser(candidateURL); openErr != nil {
 					fmt.Printf("Open this address in your browser: %s\n", candidateURL)
@@ -94,6 +96,9 @@ func main() {
 		serveResult <- server.Serve(listener)
 	}()
 
+	if usingAlternatePort {
+		warnAlternatePort(requestedPort, *port, url)
+	}
 	fmt.Printf("Focal Folio is ready at %s\nPress Ctrl+C to stop the local server.\n", url)
 	if err := openBrowser(url); err != nil {
 		fmt.Printf("Open this address in your browser: %s\n", url)
@@ -111,6 +116,14 @@ func main() {
 		defer cancel()
 		_ = server.Shutdown(shutdown)
 	}
+}
+
+func warnAlternatePort(originalPort, alternatePort int, alternateURL string) {
+	originalURL := fmt.Sprintf("http://127.0.0.1:%d/app/", originalPort)
+	fmt.Printf("Warning: port %d is busy, so Focal Folio will open on port %d.\n", originalPort, alternatePort)
+	fmt.Printf("Each port has a separate workspace. Saved studies at %s remain in this browser profile.\n", originalURL)
+	fmt.Printf("To return to them, free port %d and run focal-folio again.\n", originalPort)
+	fmt.Printf("Opening the separate workspace at %s\n", alternateURL)
 }
 
 func findWebRoot() (string, error) {
